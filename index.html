@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<!-- Romantic fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* Body */
+body {
+    margin: 0;
+    padding: 0;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Romantic cinematic background */
+#background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255, 120, 160, 0.4), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 70, 140, 0.3), transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255, 0, 100, 0.2), transparent 60%),
+        linear-gradient(135deg, #140514, #240a2e, #3a0f3f);
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* Container */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Romantic heading */
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 64px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    text-shadow: 0 0 25px rgba(255,120,160,0.9);
+}
+
+/* Text */
+.text {
+    font-size: 28px;
+    font-weight: 300;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+/* Buttons */
+button {
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.12);
+}
+
+/* Yes button */
+#yes {
+    background: linear-gradient(45deg, #ff4d6d, #ff758f);
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 80, 120, 0.8);
+}
+
+/* No button */
+#no {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+/* Nav buttons */
+.nav-btn {
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+.hidden {
+    display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Background -->
+<div id="background"></div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="Until_I_Found_You.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Intro -->
+<div class="container" id="intro">
+
+    <h1>Hey geetsss!❤️</h1>
+
+    <div class="text" id="introText">
+        I've tried to make something, I hope you like it!
+    </div>
+
+    <br>
+
+    <button class="nav-btn" onclick="prevIntro()">Back</button>
+    <button class="nav-btn" onclick="nextIntro()">Continue</button>
+
+</div>
+
+<!-- Question -->
+<div class="container hidden" id="question">
+
+    <h1>One last question...</h1>
+
+    <div class="text">
+        Will you be my valentine? ❤️
+    </div>
+
+    <br>
+
+    <button class="nav-btn" onclick="backToIntro()">Back</button>
+
+    <button id="yes" onclick="yesClicked()">YES 💖</button>
+
+    <button id="no" onclick="noClicked()">NO 😒</button>
+
+</div>
+
+<!-- Result -->
+<div class="container hidden" id="result">
+
+    <h1>Hehe 😉</h1>
+
+    <div class="text" id="resultText"></div>
+
+    <br>
+
+    <button class="nav-btn" onclick="backToQuestion()">Back</button>
+
+</div>
+
+<script>
+
+/* Music setup */
+const music = document.getElementById("bgMusic");
+let musicStarted = false;
+
+/* YOUR UPDATED INTRO LINES */
+const introLines = [
+
+"I've tried to make something, I hope you like it!",
+"From meeting in 9th grade and until now...",
+"You've made everything so special",
+"From those late night calls to trying all types of new restraunts together",
+"Over time you've literally become...",
+"My favorite person 💖",
+"So there’s something I wanted to ask you..."
+
+];
+
+let introIndex = 0;
+
+/* Start music with fade-in */
+function startMusic() {
+
+    if(musicStarted) return;
+
+    musicStarted = true;
+
+    music.volume = 0;
+    music.play();
+
+    let vol = 0;
+
+    let fade = setInterval(() => {
+
+        if(vol < 0.4) {
+
+            vol += 0.02;
+            music.volume = vol;
+
+        }
+        else clearInterval(fade);
+
+    }, 120);
+
+}
+
+/* Next intro */
+function nextIntro() {
+
+    startMusic();
+
+    if(introIndex < introLines.length - 1) {
+
+        introIndex++;
+
+        document.getElementById("introText").innerText =
+            introLines[introIndex];
+
+    }
+    else {
+
+        document.getElementById("intro").classList.add("hidden");
+        document.getElementById("question").classList.remove("hidden");
+
+    }
+
+}
+
+/* Previous intro */
+function prevIntro() {
+
+    if(introIndex > 0) {
+
+        introIndex--;
+
+        document.getElementById("introText").innerText =
+            introLines[introIndex];
+
+    }
+
+}
+
+/* Back to intro */
+function backToIntro() {
+
+    document.getElementById("question").classList.add("hidden");
+    document.getElementById("intro").classList.remove("hidden");
+
+}
+
+/* Back to question */
+function backToQuestion() {
+
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("question").classList.remove("hidden");
+
+}
+
+/* YES clicked */
+function yesClicked() {
+
+    document.getElementById("question").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("resultText").innerHTML =
+        "I knew you'd say yes hehe 😉<br><br>" +
+        "i love you loads geets and i promise to keep annoying you forever!";
+
+}
+
+/* NO clicked */
+function noClicked() {
+
+    alert("That’s illegal. Please try again 😌");
+
+    const btn = document.getElementById("no");
+
+    btn.style.position = "absolute";
+
+    btn.style.left =
+        Math.random() * (window.innerWidth - 100) + "px";
+
+    btn.style.top =
+        Math.random() * (window.innerHeight - 50) + "px";
+
+}
+
+/* Floating hearts */
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 24) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+
+}
+
+setInterval(createHeart, 600);
+
+</script>
+
+</body>
+</html>
+
